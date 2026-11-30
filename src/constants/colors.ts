@@ -1,0 +1,18 @@
+export const colors = {
+  green: '#00CBA5',
+  dark: '#003E36',
+  light: '#F0FFF1',
+  white: '#FFFFFF',
+  red: '#E65B5B',
+  blue: '#478BFF',
+  muted: '#79958B',
+  mutedDark: '#52766A',
+  placeholder: '#91B5A2',
+  inputBg: '#DEF5E2',
+  mint: '#D7FFF0',
+  iconBg: '#DDF9E7',
+  border: '#E6F3E9',
+  chartLine: '#DDEDE3',
+  background: '#202020',
+  overlay: 'rgba(0,0,0,0.55)',
+} as const;
