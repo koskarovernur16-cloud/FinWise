@@ -1,5 +1,3 @@
-// Figma 9.4.1 – 9.4.7: Food, Transport, Groceries, Rent, Gifts, Medicine, Entertainment
-// (бір экран — кез келген категорияға жарайды)
 import React from 'react';
 import { View } from 'react-native';
 import { Expense } from '../../constants/categories';

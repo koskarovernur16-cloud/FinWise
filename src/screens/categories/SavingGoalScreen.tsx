@@ -1,4 +1,3 @@
-// Figma 9.4.8: Travel, New House, Car, Wedding — мақсат, жиналған сома, салымдар тізімі
 import React, { ReactNode } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { catColors as c, Deposit, SavingGoal } from '../../constants/categories';
@@ -57,7 +56,7 @@ export default function SavingGoalScreen({ goal, saved, deposits, onAdd, onCalen
   );
 }
 
-// Иконка айналасындағы шеңбер: жиналған пайызға қарай ширектері боялады
+
 function Ring({ percent, children }: { percent: number; children: ReactNode }) {
   const on = (q: number) => (percent >= q ? c.blue : c.white);
   return (

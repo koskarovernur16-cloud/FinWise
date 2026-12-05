@@ -1,10 +1,3 @@
-// Categories бөлімінің (Figma 9.4) ішкі навигациясы.
-// App.tsx тек 'categories' бетін ашады, ал ішіндегі экрандарды осы файл ауыстырады:
-//
-//   grid ──► category (Food...) ──► addExpense
-//    │ └──► [More] → New Category терезесі
-//    └──► savings ──► goal (Travel...) ──► addSaving
-//                └──► [Add More] → жаңа мақсат терезесі
 import React, { useState } from 'react';
 import { View, Alert } from 'react-native';
 import { Transactions } from '../../hooks/useTransactions';
@@ -26,8 +19,8 @@ type Route =
   | { name: 'addSaving'; id: string };
 
 type Props = {
-  tx: Transactions;   // ортақ транзакциялар (баланс, шығын)
-  cats: Categories;   // менің бөлімімнің деректері
+  tx: Transactions;  
+  cats: Categories;   
   go: Navigate;
 };
 
@@ -38,7 +31,7 @@ export default function CategoriesFlow({ tx, cats, go }: Props) {
   const category = 'id' in route ? cats.categories.find(c => c.id === route.id) : undefined;
   const goal = 'id' in route ? cats.goals.find(g => g.id === route.id) : undefined;
 
-  // ← батырмасы
+
   const back = () => {
     switch (route.name) {
       case 'grid': return go('home');
@@ -67,7 +60,7 @@ export default function CategoriesFlow({ tx, cats, go }: Props) {
     const cat = cats.categories.find(c => c.id === e.categoryId);
     const time = nowTime();
     cats.addExpense({ ...e, time });
-    // Transaction беті мен балансқа да қосылады
+
     tx.addTransaction(e.title, e.amount, 'Expense', {
       icon: cat?.icon,
       label: cat?.name,

@@ -1,5 +1,3 @@
-// Figma «Add Expenses» (9.4.1–9.4.7 оң жақтағы экран) және «Add Savings» (9.4.8)
-// Екеуінің өрістері бірдей: Date, Category, Amount, Title, Message, Save
 import React, { useState } from 'react';
 import { View, Text, Alert, StyleSheet } from 'react-native';
 import { todayString } from '../../utils/date';
@@ -17,8 +15,8 @@ export type NewEntry = {
 type Props = {
   options: { id: string; name: string }[];
   initialCategoryId: string;
-  titleLabel: string;        // «Expense Title»
-  titlePlaceholder: string;  // «Dinner», «Travel Deposit»
+  titleLabel: string;        
+  titlePlaceholder: string; 
   onSave: (entry: NewEntry) => void;
 };
 

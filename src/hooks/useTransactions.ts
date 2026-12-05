@@ -8,7 +8,7 @@ const sumByCategory = (items: Item[], category: Category) =>
     .filter(x => x.category === category)
     .reduce((sum, x) => sum + x.amount, 0);
 
-// Вся логика транзакций: список, фильтр, поиск, суммы, добавление
+
 export function useTransactions() {
   const [data, setData] = useState<Item[]>(initialData);
   const [filter, setFilter] = useState<Filter>('All');
@@ -30,7 +30,7 @@ export function useTransactions() {
     [data, filter, search],
   );
 
-  // extra — міндетті емес: Categories беті иконка, күн, уақыт, label жібереді
+
   const addTransaction = (
     name: string,
     amount: number,

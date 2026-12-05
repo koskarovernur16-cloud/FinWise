@@ -22,6 +22,6 @@ export type Item = {
   amount: number;
   date: string;
   icon: string;
-  label?: string; // Figma 9.3: «Monthly», «Pantry», «Rent»... (бос болса — category)
-  time?: string;  // «18:27»
+  label?: string; 
+  time?: string;  
 };

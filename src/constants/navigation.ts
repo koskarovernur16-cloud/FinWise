@@ -1,7 +1,5 @@
 import { Page } from '../types';
 
-// Страницы, на которых показываются верхний Header и нижняя навигация.
-// Если страницы нет в этом списке — она открывается "на весь экран" (логин и т.д.)
 export const NAV_PAGE_TITLES: Partial<Record<Page, string>> = {
   home: 'Home',
   balance: 'Account Balance',

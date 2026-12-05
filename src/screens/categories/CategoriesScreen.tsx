@@ -1,4 +1,3 @@
-// Figma 9.4.0 Categories + 9.4.9 New Category
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { catColors as c } from '../../constants/categories';
@@ -9,11 +8,11 @@ type Props = {
   categories: Tile[];
   onOpenCategory: (id: string) => void;
   onOpenSavings: () => void;
-  onMore: () => void; // «More» → New Category терезесі
+  onMore: () => void; 
 };
 
 export default function CategoriesScreen({ categories, onOpenCategory, onOpenSavings, onMore }: Props) {
-  // Figma реті: Food, Transport, Medicine, Groceries, Rent, Gifts, Savings, Entertainment, More
+  
   const first = categories.slice(0, 6);
   const rest = categories.slice(6);
 

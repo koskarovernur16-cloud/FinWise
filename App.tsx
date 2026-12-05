@@ -42,7 +42,7 @@ export default function App() {
 
   const form = useAuthForm();
   const tx = useTransactions();
-  const cats = useCategories(); // Categories бөлімі (басқа бетке өтсе де деректер сақталады)
+  const cats = useCategories(); 
 
   const go = (next: Page) => {
     setPage(next);
@@ -57,7 +57,7 @@ export default function App() {
       case 'splash':
       case 'onboarding1':
       case 'onboarding2':
-        return null; // рисуются отдельно, на весь экран (см. ниже)
+        return null; 
       case 'login':
         return <LoginScreen form={form} go={go} />;
       case 'signup':
@@ -93,7 +93,7 @@ export default function App() {
     }
   };
 
-  // Заставка и онбординг — на весь экран, без рамки "телефона"
+
   if (page === 'splash' || page === 'onboarding1' || page === 'onboarding2') {
     return (
       <>
@@ -124,7 +124,7 @@ export default function App() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.phone}>
-          {/* Categories өз header-ін салады (тақырыбы ішкі бетке қарай өзгереді) */}
+          {}
           {showNav && page !== 'categories' && <Header title={title} go={go} />}
 
           {renderScreen()}

@@ -1,17 +1,14 @@
-// Figma 9.3 Transactions және 9.4 Categories бөлімдерінің деректері мен түстері
-
-// Figma-дағы көк түстер (категория плиткалары, сомалар)
 export const catColors = {
-  blue: '#0068FF',      // белсенді плитка / Income-Expense карточкасы басылғанда
-  lightBlue: '#6DB6FE', // қарапайым плитка, иконка фоны
-  green: '#00D09E',     // жоғарғы жасыл бөлік
-  panel: '#F1FFF3',     // ақшыл панель
-  input: '#DFF7E2',     // input фоны
-  dark: '#052224',      // қара мәтін, progress bar
+  blue: '#0068FF',      
+  lightBlue: '#6DB6FE', 
+  green: '#00D09E',     
+  panel: '#F1FFF3',     
+  input: '#DFF7E2',     
+  dark: '#052224',      
   white: '#FFFFFF',
 } as const;
 
-export const EXPENSE_LIMIT = 20000; // progress bar-дағы $20,000.00
+export const EXPENSE_LIMIT = 20000; 
 
 export type ExpenseCategory = {
   id: string;
@@ -24,8 +21,8 @@ export type Expense = {
   categoryId: string;
   title: string;
   amount: number;
-  date: string; // '2026-04-30'
-  time: string; // '18:27'
+  date: string; 
+  time: string; 
   message?: string;
 };
 
@@ -46,7 +43,7 @@ export type Deposit = {
   message?: string;
 };
 
-// 9.4.0 — категориялар торы. «Savings» мен «More» бөлек өңделеді
+
 export const DEFAULT_CATEGORIES: ExpenseCategory[] = [
   { id: 'food', name: 'Food', icon: '🍴' },
   { id: 'transport', name: 'Transport', icon: '🚌' },
@@ -65,7 +62,7 @@ const e = (categoryId: string, title: string, amount: number, date: string, time
   id: seq++, categoryId, title, amount, date, time,
 });
 
-// 9.4.1 – 9.4.7 Figma-дағы мысал шығындар
+
 export const INITIAL_EXPENSES: Expense[] = [
   e('food', 'Dinner', 26.0, '2026-04-30', '18:27'),
   e('food', 'Delivery Pizza', 18.35, '2026-04-24', '15:00'),
@@ -108,7 +105,7 @@ export const INITIAL_EXPENSES: Expense[] = [
   e('entertainment', 'Netflix', 12.27, '2026-03-12', '16:15'),
 ];
 
-// 9.4.8 — жинақ мақсаттары
+
 export const DEFAULT_GOALS: SavingGoal[] = [
   { id: 'travel', name: 'Travel', icon: '✈️', goal: 1962.93 },
   { id: 'house', name: 'New House', icon: '🏠', goal: 569200 },

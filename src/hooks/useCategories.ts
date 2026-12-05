@@ -12,8 +12,6 @@ import {
   SavingGoal,
 } from '../constants/categories';
 
-// Categories бөлімінің (Figma 9.4) барлық логикасы:
-// категориялар, әр категорияның шығындары, жинақ мақсаттары мен салымдар
 export function useCategories() {
   const [categories, setCategories] = useState<ExpenseCategory[]>(DEFAULT_CATEGORIES);
   const [expenses, setExpenses] = useState<Expense[]>(INITIAL_EXPENSES);
@@ -37,7 +35,7 @@ export function useCategories() {
     setDeposits(old => [{ ...deposit, id: Date.now() }, ...old]);
   };
 
-  // 9.4.9 New Category. false қайтарса — мұндай атау бар немесе бос
+
   const addCategory = (name: string) => {
     const clean = name.trim();
     if (!clean) return false;
@@ -50,7 +48,7 @@ export function useCategories() {
     return true;
   };
 
-  // Savings → «Add More»: жаңа жинақ мақсаты
+
   const addGoal = (name: string, goal: number) => {
     const clean = name.trim();
     if (!clean || !(goal > 0)) return false;

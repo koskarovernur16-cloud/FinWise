@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-// Все поля форм входа / регистрации / восстановления пароля
 export function useAuthForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

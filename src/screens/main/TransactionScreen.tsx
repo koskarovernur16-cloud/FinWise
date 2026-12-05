@@ -1,7 +1,3 @@
-// Figma 9.3 Transactions:
-//   9.3.0 Transactions — бәрі
-//   9.3.1 Income  — Income карточкасын басқанда (көк болады, тек кірістер)
-//   9.3.2 Expense — Expense карточкасын басқанда (көк болады, тек шығындар)
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { catColors as c } from '../../constants/categories';
@@ -17,7 +13,7 @@ type Props = {
 };
 
 export default function TransactionScreen({ tx, go, onOpenItem }: Props) {
-  // Карточканы қайта басса — қайтадан «All»
+
   const toggle = (category: Category) =>
     tx.setFilter(tx.filter === category ? 'All' : category);
 
@@ -27,7 +23,7 @@ export default function TransactionScreen({ tx, go, onOpenItem }: Props) {
 
   return (
     <View>
-      {/* Жасыл бөлік: Total Balance + Income / Expense */}
+      {}
       <View style={styles.top}>
         <View style={styles.balanceCard}>
           <Text style={styles.cardLabel}>Total Balance</Text>
@@ -53,7 +49,7 @@ export default function TransactionScreen({ tx, go, onOpenItem }: Props) {
         </View>
       </View>
 
-      {/* Ақшыл панель: айлар бойынша тізім */}
+      {}
       <View style={styles.panel}>
         {groups.length === 0 && <Text style={styles.empty}>No transactions found</Text>}
 
@@ -110,7 +106,7 @@ function SummaryCard({ icon, label, value, active, blueValue, onPress }: CardPro
   );
 }
 
-// Бір жол: иконка | атауы + уақыт | label | сома
+
 function Row({ item, dark, onPress }: { item: Item; dark: boolean; onPress: () => void }) {
   const isIncome = item.category === 'Income';
   return (

@@ -1,18 +1,15 @@
-// Categories бөлімінің (Figma 9.4) ортақ кішкентай бөлшектері:
-// жасыл header, баланс + progress bar, ақшыл панель, тізім жолы, айлар тізімі,
-// батырма, форма өрістері және «New Category» терезесі.
 import React, { ReactNode, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardTypeOptions } from 'react-native';
 import { catColors as c, EXPENSE_LIMIT } from '../../constants/categories';
 import { money } from '../../utils/format';
 import { groupByMonth } from '../../utils/months';
 
-/* ---------- Жасыл header: ← Тақырып 🔔 ---------- */
+
 type TopBarProps = {
   title: string;
   onBack: () => void;
   onBell: () => void;
-  children?: ReactNode; // header астындағы баланс т.б.
+  children?: ReactNode;
 };
 
 export function TopBar({ title, onBack, onBell, children }: TopBarProps) {
@@ -32,7 +29,7 @@ export function TopBar({ title, onBack, onBell, children }: TopBarProps) {
   );
 }
 
-/* ---------- Progress bar: [30%|        $20,000.00] ---------- */
+
 export function ProgressBar({ percent, right }: { percent: number; right: string }) {
   const p = Math.max(0, Math.min(100, Math.round(percent)));
   return (
@@ -45,7 +42,7 @@ export function ProgressBar({ percent, right }: { percent: number; right: string
   );
 }
 
-/* ---------- Total Balance | Total Expense + progress ---------- */
+
 export function BalanceSummary({ balance, expense }: { balance: number; expense: number }) {
   const percent = (expense / EXPENSE_LIMIT) * 100;
   return (
@@ -69,18 +66,18 @@ export function BalanceSummary({ balance, expense }: { balance: number; expense:
   );
 }
 
-/* ---------- Ақшыл, үсті дөңгеленген панель ---------- */
+
 export function Panel({ children }: { children: ReactNode }) {
   return <View style={s.panel}>{children}</View>;
 }
 
-/* ---------- Тізімнің бір жолы ---------- */
+
 type RowProps = {
   icon: string;
   title: string;
   subtitle: string;
   amount: string;
-  dark?: boolean; // Figma-дағыдай иконка фоны кезектесіп ашық/қою
+  dark?: boolean; 
 };
 
 export function EntryRow({ icon, title, subtitle, amount, dark }: RowProps) {
@@ -98,7 +95,7 @@ export function EntryRow({ icon, title, subtitle, amount, dark }: RowProps) {
   );
 }
 
-/* ---------- Айлар бойынша тізім (April, March ...) ---------- */
+
 type MonthListProps<T> = {
   items: T[];
   onCalendar: () => void;
@@ -136,7 +133,7 @@ export function MonthList<T extends { id: number; date: string; time?: string }>
   );
 }
 
-/* ---------- Жасыл дөңгелек батырма ---------- */
+
 export function PillButton({ title, onPress, light }: { title: string; onPress: () => void; light?: boolean }) {
   return (
     <TouchableOpacity style={[s.pill, light && { backgroundColor: c.input }]} onPress={onPress}>
@@ -145,7 +142,7 @@ export function PillButton({ title, onPress, light }: { title: string; onPress: 
   );
 }
 
-/* ---------- Форма өрісі ---------- */
+
 type InputProps = {
   label: string;
   value: string;
@@ -176,7 +173,7 @@ export function FormInput({ label, value, onChange, placeholder, keyboardType, r
   );
 }
 
-/* ---------- Ашылмалы тізім (Category: Select the category ⌄) ---------- */
+
 type SelectProps = {
   label: string;
   value: string | null;
@@ -217,12 +214,12 @@ export function SelectField({ label, value, options, onSelect }: SelectProps) {
   );
 }
 
-/* ---------- 9.4.9 «New Category» терезесі (Save / Cancel) ---------- */
+
 type NameModalProps = {
   title: string;
   onSave: (name: string, amount: string) => void;
   onCancel: () => void;
-  withAmount?: boolean; // жинақ мақсаты үшін — мақсат сомасы
+  withAmount?: boolean; 
 };
 
 export function NameModal({ title, onSave, onCancel, withAmount }: NameModalProps) {
@@ -258,7 +255,7 @@ export function NameModal({ title, onSave, onCancel, withAmount }: NameModalProp
   );
 }
 
-/* ---------- Стильдер ---------- */
+
 const s = StyleSheet.create({
   top: { backgroundColor: c.green, paddingHorizontal: 22, paddingTop: 18, paddingBottom: 26 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
