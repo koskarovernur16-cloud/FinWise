@@ -3,7 +3,9 @@ export type Page =
   | 'newPassword' | 'success' | 'fingerprint'
   | 'home' | 'notification' | 'balance'
   | 'analysis' | 'transaction' | 'search'
-  | 'calendar' | 'profile';
+  | 'calendar' | 'profile'
+  | 'categories'
+  | 'splash' | 'onboarding1' | 'onboarding2';
 
 export type Navigate = (page: Page) => void;
 
@@ -20,4 +22,6 @@ export type Item = {
   amount: number;
   date: string;
   icon: string;
+  label?: string; // Figma 9.3: «Monthly», «Pantry», «Rent»... (бос болса — category)
+  time?: string;  // «18:27»
 };

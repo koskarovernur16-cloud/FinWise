@@ -30,7 +30,13 @@ export function useTransactions() {
     [data, filter, search],
   );
 
-  const addTransaction = (name: string, amount: number, category: Category) => {
+  // extra — міндетті емес: Categories беті иконка, күн, уақыт, label жібереді
+  const addTransaction = (
+    name: string,
+    amount: number,
+    category: Category,
+    extra: Partial<Pick<Item, 'icon' | 'date' | 'time' | 'label'>> = {},
+  ) => {
     const item: Item = {
       id: Date.now(),
       name,
@@ -38,6 +44,7 @@ export function useTransactions() {
       amount,
       date: todayString(),
       icon: category === 'Income' ? '💰' : '🛍',
+      ...extra,
     };
     setData(old => [item, ...old]);
   };

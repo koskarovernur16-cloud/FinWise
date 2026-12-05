@@ -27,10 +27,13 @@ import {
   TransactionScreen,
 } from './src/screens/main';
 
+import { CategoriesFlow } from './src/screens/categories';
+
 import { colors } from './src/constants/colors';
 import { NAV_PAGE_TITLES } from './src/constants/navigation';
 import { useAuthForm } from './src/hooks/useAuthForm';
 import { useTransactions } from './src/hooks/useTransactions';
+import { useCategories } from './src/hooks/useCategories';
 import { Item, Page } from './src/types';
 
 export default function App() {
@@ -39,6 +42,7 @@ export default function App() {
 
   const form = useAuthForm();
   const tx = useTransactions();
+  const cats = useCategories(); // Categories бөлімі (басқа бетке өтсе де деректер сақталады)
 
   const go = (next: Page) => {
     setPage(next);
@@ -84,6 +88,8 @@ export default function App() {
         return <CalendarScreen data={tx.data} onOpenItem={setSelectedItem} />;
       case 'profile':
         return <ProfileScreen form={form} go={go} />;
+      case 'categories':
+        return <CategoriesFlow tx={tx} cats={cats} go={go} />;
     }
   };
 
@@ -118,7 +124,8 @@ export default function App() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.phone}>
-          {showNav && <Header title={title} go={go} />}
+          {/* Categories өз header-ін салады (тақырыбы ішкі бетке қарай өзгереді) */}
+          {showNav && page !== 'categories' && <Header title={title} go={go} />}
 
           {renderScreen()}
 
